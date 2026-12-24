@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Scenery } from '@/components/Scenery';
-import { photos, projects } from '@/content/content';
+import { projects } from '@/content/content';
 import { useCalmMode } from '@/features/calm-mode/useCalmMode';
 import { useScrollToHash } from '@/hooks/useScrollToHash';
 import { About } from '@/sections/About';
@@ -9,12 +9,11 @@ import { Experience } from '@/sections/Experience';
 import { Footer } from '@/sections/Footer';
 import { Header } from '@/sections/Header';
 import { Hero } from '@/sections/Hero';
-import { Photos } from '@/sections/Photos';
 import { Projects } from '@/sections/Projects/Projects';
 import { Skills } from '@/sections/Skills';
 import styles from './App.module.css';
 
-/** The page is one walk down a mountain: sky, meadow, forest, then camp at night. */
+/** One walk down a mountain: sky, meadow, forest, camp at night, then a lake at sunrise. */
 export function App() {
   const { isCalm } = useCalmMode();
   useScrollToHash();
@@ -38,15 +37,8 @@ export function App() {
           <Experience />
           <Skills />
         </div>
-        <div className={styles.camp}>
-          <Scenery scene="dusk" />
-          <div className={styles.campSections}>
-            <About />
-            <Contact />
-          </div>
-          <Photos photos={photos} />
-          <Scenery scene="camp" />
-        </div>
+        <About />
+        <Contact />
       </main>
       <Footer />
     </>

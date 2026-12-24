@@ -1,18 +1,38 @@
 .form,
 .sent {
+  position: relative;
+  align-self: end;
   padding: clamp(22px, 3vw, 36px);
   border-radius: 18px;
   background: var(--paper);
   color: var(--ink);
 }
 
+/* Two wooden posts, so the card stands in the scene like a sign. The section
+   around the form decides how far down they need to reach. */
+.form::before,
+.form::after,
+.sent::before,
+.sent::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  width: 16px;
+  height: var(--post-height, 0);
+  background: linear-gradient(90deg, #8a6248 50%, #6b4a3a 50%);
+}
+.form::before,
+.sent::before {
+  left: 7%;
+}
+.form::after,
+.sent::after {
+  right: 7%;
+}
+
 .form {
   display: grid;
   gap: 20px;
-}
-
-.sent {
-  align-self: start;
 }
 .sent p {
   margin-top: 8px;

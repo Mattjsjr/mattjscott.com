@@ -5,7 +5,7 @@
   --meadow: #e6f5da;
   --forest: #1d5b4c;
   --night: #1b2145;
-  --soil: #11302f;
+  --sunrise: #cfc0f2;
 
   --ink: #1b2145;
   --paper: #ffffff;
@@ -17,6 +17,7 @@
   --font-body: 'Zen Maru', 'Hiragino Maru Gothic ProN', system-ui, sans-serif;
 
   --header-height: 60px;
+  --strip-height: max(70px, 8.34vw); /* the dusk and bluff edges */
   --page-width: 1240px;
   --gutter: clamp(20px, 6vw, 96px);
   /* Side padding that lets backgrounds run full width while content stays centered */

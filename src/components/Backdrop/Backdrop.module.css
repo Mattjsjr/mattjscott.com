@@ -1,0 +1,20 @@
+/* The section around this sets --scene-width: the full window, or a minimum on
+   phones so the scene crops at the sides instead of shrinking to nothing. */
+.backdrop {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: var(--scene-width);
+  transform: translateX(-50%);
+}
+
+.backdrop img {
+  width: 100%;
+  max-width: none;
+  height: auto;
+}
+
+.ledge {
+  position: absolute;
+  height: 1px;
+}

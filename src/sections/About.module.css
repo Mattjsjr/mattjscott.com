@@ -1,12 +1,27 @@
 .section {
-  display: grid;
-  grid-template-columns: var(--camp-columns);
-  gap: 32px var(--camp-gap);
+  --scene-width: max(100vw, 1040px);
+  position: relative;
+  /* Tall enough to show the moon and mountains, however short the text is */
+  min-height: calc(var(--scene-width) * 0.56);
+  /* Keeps the words above the tent and the guitar */
+  padding-bottom: calc(var(--scene-width) * 0.23);
+  overflow: clip;
+  background: var(--night);
+  color: #eef1fb;
+  /* Menu links land on the heading, not on the strip above it */
+  scroll-margin-top: calc(var(--strip-height) * -1);
 }
 
 .text {
+  position: relative; /* in front of the scene */
   display: grid;
   gap: 18px;
-  max-width: 34em;
+  padding: 48px var(--page-inline) 0;
   font-size: 1.1875rem;
+}
+.text h2 {
+  margin-bottom: 14px;
+}
+.text p {
+  max-width: 32em;
 }

@@ -1,5 +1,7 @@
+import { Backdrop } from '@/components/Backdrop/Backdrop';
 import { CopyText } from '@/components/CopyText';
 import { Link } from '@/components/Link';
+import { Scenery } from '@/components/Scenery';
 import { SectionHeading } from '@/components/SectionHeading';
 import { contact } from '@/content/content';
 import { type Copy, isVisible, isWritten } from '@/content/copy';
@@ -11,16 +13,20 @@ export function Contact() {
 
   return (
     <section className={styles.section} id="contact">
-      <div>
-        <SectionHeading>Contact me</SectionHeading>
-        <ul className={styles.list}>
-          <ContactRow name="Email" value={email} href={`mailto:${email}`} />
-          <ContactRow name="Résumé" value={resume} linkLabel="Open the PDF" />
-          <ContactRow name="LinkedIn" value={linkedin} linkLabel="mattjsjr" />
-          <ContactRow name="GitHub" value={github} linkLabel="Mattjsjr" />
-        </ul>
+      <Backdrop scene="lakeside" />
+      <Scenery scene="bluff" />
+      <div className={styles.columns}>
+        <div>
+          <SectionHeading>Contact me</SectionHeading>
+          <ul className={styles.list}>
+            <ContactRow name="Email" value={email} href={`mailto:${email}`} />
+            <ContactRow name="Résumé" value={resume} linkLabel="Open the PDF" />
+            <ContactRow name="LinkedIn" value={linkedin} linkLabel="mattjsjr" />
+            <ContactRow name="GitHub" value={github} linkLabel="Mattjsjr" />
+          </ul>
+        </div>
+        <ContactForm formKey={formKey} linkedinUrl={linkedin} />
       </div>
-      <ContactForm formKey={formKey} linkedinUrl={linkedin} />
     </section>
   );
 }

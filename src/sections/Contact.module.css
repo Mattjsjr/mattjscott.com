@@ -1,7 +1,26 @@
 .section {
+  --scene-width: max(100vw, 1000px);
+  /* How far the form's posts reach down to the shore */
+  --post-height: calc(var(--scene-width) * 0.115);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  /* Holds the scene open when the short "Message sent" card replaces the form */
+  min-height: calc(var(--scene-width) * 0.76);
+  /* Leaves the dock, mailbox and stump in view below the form */
+  padding-bottom: calc(var(--scene-width) * 0.235);
+  overflow: clip;
+  background: var(--sunrise);
+  scroll-margin-top: calc(var(--strip-height) * -1);
+}
+
+.columns {
+  position: relative; /* in front of the scene */
   display: grid;
-  grid-template-columns: var(--camp-columns);
-  gap: 40px var(--camp-gap);
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 40px clamp(40px, 6vw, 96px);
+  padding: 48px var(--page-inline) 0;
 }
 
 .list {
@@ -19,10 +38,13 @@
   justify-self: start;
   padding-block: 0;
 }
-.row a:hover {
-  color: var(--sun);
-}
 
 .name {
-  color: #aeb9e4;
+  color: #474269;
+}
+
+@media (max-width: 820px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

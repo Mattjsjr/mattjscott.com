@@ -18,12 +18,11 @@
   margin-bottom: -1px; /* hides the hairline gap some browsers leave */
 }
 
-.dusk {
-  height: max(70px, 8.34vw);
+/* These two hang down from the section above, over the top of the next one */
+.dusk,
+.bluff {
+  position: relative;
+  height: var(--strip-height);
   margin-top: -1px;
   object-position: 50% 0;
-}
-
-.camp {
-  height: max(330px, 29.17vw);
 }

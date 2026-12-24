@@ -14,7 +14,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.2em 0.3em;
-  font-size: clamp(3.75rem, 12.2vw, 11rem);
+  font-size: clamp(2.5rem, 6.1vw, 5.5rem);
   line-height: 1;
 }
 /* See the h2 rule in global.css */

@@ -1,4 +1,5 @@
 .section {
+  position: relative; /* in front of the scene */
   padding: 72px var(--page-inline) 0;
 }
 
