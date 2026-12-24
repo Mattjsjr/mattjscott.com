@@ -1,0 +1,159 @@
+/* ============================================================
+   sections.css: hero (sky), experience and skills (forest),
+   about, contact and photos (camp)
+   ============================================================ */
+
+/* ---- Sky ---- */
+
+.hero {
+  position: relative;
+  min-height: min(calc(100svh - var(--header-height)), 940px);
+  /* The bottom padding keeps the words above the mountain peaks */
+  padding: clamp(40px, 6vw, 72px) max(var(--gutter), (100% - var(--page)) / 2) max(316px, 28.6vw);
+  background: var(--sky);
+}
+
+.hero__mountains {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  max-width: none;
+  height: max(360px, 33.34vw); /* 33.34vw is the drawing's own shape, so peaks are never cut off */
+  object-fit: cover;
+  object-position: 50% 100%;
+}
+
+.hero > :not(.hero__mountains) { position: relative; }
+
+.hero__title {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .2em .3em;
+  font-size: clamp(3.75rem, 12.2vw, 11rem);
+  line-height: 1;
+}
+
+.hero__role {
+  max-width: 24em;
+  margin-top: clamp(28px, 3.4vw, 44px);
+  font-size: clamp(1.375rem, 2.3vw, 1.875rem);
+  font-weight: 700;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.hero__school { margin-top: 8px; text-wrap: balance; }
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 26px;
+  margin-top: 24px;
+}
+
+/* ---- Forest ---- */
+
+.scenery--treeline {
+  height: max(170px, 16.67vw);
+  margin-bottom: -1px; /* hides the hairline gap some browsers leave */
+}
+
+.forest {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 72px clamp(48px, 8vw, 128px);
+  padding: 72px max(var(--gutter), (100% - var(--page)) / 2) 96px;
+  background: var(--forest);
+  color: #f1f9ea;
+}
+
+/* The trail: a dashed path, with a marker at every stop */
+.trail { margin-top: 44px; }
+
+.trail__stop {
+  position: relative;
+  padding: 0 0 44px 44px;
+}
+.trail__stop:last-child { padding-bottom: 0; }
+
+.trail__stop::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--sun);
+}
+.trail__stop:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 34px;
+  bottom: 6px;
+  left: 8px;
+  border-left: 4px dashed #6fae8d;
+}
+
+.trail__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-top: 6px;
+  color: #c4e2cb;
+}
+.trail__detail { max-width: 34em; margin-top: 10px; }
+
+.skills__list { display: grid; gap: 26px; margin-top: 44px; }
+.skills dt { font: 400 1.375rem/1.25 var(--display); }
+.skills dd { margin-top: 4px; color: #d9eeda; }
+
+/* ---- Camp ---- */
+
+.camp { background: var(--night); color: #eef1fb; }
+
+.scenery--dusk { height: max(70px, 8.34vw); margin-top: -1px; object-position: 50% 0; }
+
+.camp__columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 72px clamp(48px, 8vw, 128px);
+  padding: 56px max(var(--gutter), (100% - var(--page)) / 2) 24px;
+}
+
+.about p { max-width: 32em; margin-top: 18px; font-size: 1.1875rem; }
+.about h2 + p { margin-top: 36px; }
+
+.contact__list { display: grid; gap: 10px; margin-top: 36px; }
+.contact__list li { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: baseline; }
+.contact__label { color: #aeb9e4; }
+.contact__list a {
+  font-weight: 700;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+  overflow-wrap: anywhere;
+}
+.contact__list a:hover { color: var(--sun); }
+
+.scenery--camp { height: max(330px, 29.17vw); }
+
+.photos { padding: 72px max(var(--gutter), (100% - var(--page)) / 2) 0; }
+.photos__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  align-items: end;
+  gap: 28px;
+  margin-top: 36px;
+}
+.photo { padding: 10px; border-radius: 12px; background: var(--paper); color: var(--ink); }
+.photo img { width: 100%; height: auto; border-radius: 6px; }
+.photo figcaption { padding: 10px 4px 2px; font-weight: 700; }
+
+/* ---- Smaller screens ---- */
+
+@media (max-width: 820px) {
+  .hero { min-height: 0; }
+  .hero__actions { gap: 8px 18px; }
+  .forest, .camp__columns { grid-template-columns: minmax(0, 1fr); }
+  .forest { padding-block: 48px 72px; }
+}
