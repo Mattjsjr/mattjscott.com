@@ -40,7 +40,7 @@ export function App() {
         </div>
         <div className={styles.camp}>
           <Scenery scene="dusk" />
-          <div className={styles.campColumns}>
+          <div className={styles.campSections}>
             <About />
             <Contact />
           </div>

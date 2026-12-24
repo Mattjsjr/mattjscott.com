@@ -3,20 +3,24 @@ import { Link } from '@/components/Link';
 import { SectionHeading } from '@/components/SectionHeading';
 import { contact } from '@/content/content';
 import { type Copy, isVisible, isWritten } from '@/content/copy';
+import { ContactForm } from '@/features/contact-form/ContactForm';
 import styles from './Contact.module.css';
 
 export function Contact() {
-  const { email, resume, linkedin, github } = contact;
+  const { email, resume, linkedin, github, formKey } = contact;
 
   return (
-    <section id="contact">
-      <SectionHeading>Contact</SectionHeading>
-      <ul className={styles.list}>
-        <ContactRow name="Email" value={email} href={`mailto:${email}`} />
-        <ContactRow name="Résumé" value={resume} linkLabel="Open the PDF" />
-        <ContactRow name="LinkedIn" value={linkedin} linkLabel="mattjsjr" />
-        <ContactRow name="GitHub" value={github} linkLabel="Mattjsjr" />
-      </ul>
+    <section className={styles.section} id="contact">
+      <div>
+        <SectionHeading>Contact me</SectionHeading>
+        <ul className={styles.list}>
+          <ContactRow name="Email" value={email} href={`mailto:${email}`} />
+          <ContactRow name="Résumé" value={resume} linkLabel="Open the PDF" />
+          <ContactRow name="LinkedIn" value={linkedin} linkLabel="mattjsjr" />
+          <ContactRow name="GitHub" value={github} linkLabel="Mattjsjr" />
+        </ul>
+      </div>
+      <ContactForm formKey={formKey} linkedinUrl={linkedin} />
     </section>
   );
 }

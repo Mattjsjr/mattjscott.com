@@ -1,0 +1,21 @@
+/* Shared by SubmitButton and by links that look like buttons */
+.button {
+  display: inline-block;
+  padding: 11px 22px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+  text-decoration: none;
+}
+.button:hover {
+  background: var(--sun);
+  color: var(--ink);
+}
+
+.button[aria-disabled='true'] {
+  background: #5b6283;
+  color: var(--paper);
+  cursor: default;
+}

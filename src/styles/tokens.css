@@ -11,6 +11,7 @@
   --paper: #ffffff;
   --sun: #ffd21f;
   --leaf: #2b7a57;
+  --alert: #b3261e;
 
   --font-display: 'Dela Gothic', 'Arial Black', sans-serif;
   --font-body: 'Zen Maru', 'Hiragino Maru Gothic ProN', system-ui, sans-serif;
@@ -18,6 +19,6 @@
   --header-height: 60px;
   --page-width: 1240px;
   --gutter: clamp(20px, 6vw, 96px);
-  /* Side padding that lets backgrounds run full width while content stays centred */
+  /* Side padding that lets backgrounds run full width while content stays centered */
   --page-inline: max(var(--gutter), (100% - var(--page-width)) / 2);
 }

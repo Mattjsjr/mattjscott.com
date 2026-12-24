@@ -1,3 +1,4 @@
+import buttonStyles from './Button.module.css';
 import styles from './Link.module.css';
 
 interface LinkProps {
@@ -13,7 +14,7 @@ export function Link({ href, label, context, variant = 'text' }: LinkProps) {
 
   return (
     <a
-      className={styles[variant]}
+      className={variant === 'button' ? buttonStyles.button : styles.text}
       href={href}
       {...(isExternal && { target: '_blank', rel: 'noopener' })}
     >

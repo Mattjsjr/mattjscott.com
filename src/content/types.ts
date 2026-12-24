@@ -58,4 +58,9 @@ export interface ContactDetails {
   resume: Copy;
   linkedin: string;
   github: string;
+  /**
+   * The Web3Forms access key that delivers contact form messages to an inbox.
+   * It's public by design: all it can do is send mail to that inbox.
+   */
+  formKey: Copy;
 }

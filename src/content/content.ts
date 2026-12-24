@@ -17,6 +17,7 @@ export const contact: ContactDetails = {
   resume: todo('your résumé as a PDF'),
   linkedin: 'https://www.linkedin.com/in/mattjsjr',
   github: 'https://github.com/Mattjsjr',
+  formKey: todo('a free access key from web3forms.com, to turn this form on'),
 };
 
 /** Order matters: reviewers open the first project most. */

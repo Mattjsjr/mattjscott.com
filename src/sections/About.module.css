@@ -1,8 +1,12 @@
-.about p {
-  max-width: 32em;
-  margin-top: 18px;
-  font-size: 1.1875rem;
+.section {
+  display: grid;
+  grid-template-columns: var(--camp-columns);
+  gap: 32px var(--camp-gap);
 }
-.about h2 + p {
-  margin-top: 36px;
+
+.text {
+  display: grid;
+  gap: 18px;
+  max-width: 34em;
+  font-size: 1.1875rem;
 }

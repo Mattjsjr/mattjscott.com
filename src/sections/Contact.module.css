@@ -1,3 +1,9 @@
+.section {
+  display: grid;
+  grid-template-columns: var(--camp-columns);
+  gap: 40px var(--camp-gap);
+}
+
 .list {
   display: grid;
   gap: 10px;
