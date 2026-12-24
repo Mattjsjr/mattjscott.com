@@ -1,0 +1,25 @@
+.story {
+  margin-top: 18px;
+}
+
+.story summary {
+  width: fit-content;
+  padding-block: 6px;
+  color: var(--leaf);
+  font-weight: 700;
+  cursor: pointer;
+}
+.story summary:hover {
+  color: var(--ink);
+}
+
+.story dl {
+  padding-top: 6px;
+}
+.story dt {
+  margin-top: 10px;
+  font-weight: 700;
+}
+.story dd {
+  line-height: 1.5;
+}

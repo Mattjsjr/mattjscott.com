@@ -1,0 +1,9 @@
+.note {
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: #ffe989;
+  color: var(--ink);
+  font: 500 1rem/1.5 var(--font-body);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}

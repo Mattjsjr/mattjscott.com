@@ -1,0 +1,39 @@
+.section {
+  padding: 72px var(--page-inline) 64px;
+  background: var(--meadow);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 44px;
+}
+/* Cards in a row match heights, except while a story is open, so its
+   neighbours don't stretch into tall empty boxes. */
+.cards:has(details[open]) {
+  align-items: start;
+}
+
+.small {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 20px;
+  margin-top: 36px;
+}
+
+@media (max-width: 1000px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .section {
+    padding-top: 48px;
+  }
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+}

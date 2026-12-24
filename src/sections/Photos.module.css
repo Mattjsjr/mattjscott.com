@@ -1,0 +1,27 @@
+.section {
+  padding: 72px var(--page-inline) 0;
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  align-items: end;
+  gap: 28px;
+  margin-top: 36px;
+}
+
+.photo {
+  padding: 10px;
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.photo img {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+.photo figcaption {
+  padding: 10px 4px 2px;
+  font-weight: 700;
+}

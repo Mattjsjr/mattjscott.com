@@ -1,0 +1,55 @@
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.track {
+  --knob-travel: 16px;
+  position: relative;
+  width: 40px;
+  height: 24px;
+  border-radius: 12px;
+  background: var(--paper);
+}
+.track::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--ink);
+  transition: transform 0.2s;
+}
+
+.toggle[aria-pressed='true'] .track {
+  background: var(--sun);
+}
+.toggle[aria-pressed='true'] .track::after {
+  transform: translateX(var(--knob-travel));
+}
+
+@media (max-width: 720px) {
+  .extra {
+    display: none;
+  }
+}
+@media (max-width: 400px) {
+  .track {
+    --knob-travel: 12px;
+    width: 36px;
+  }
+}
+@media (max-width: 350px) {
+  .toggle {
+    gap: 6px;
+  }
+}

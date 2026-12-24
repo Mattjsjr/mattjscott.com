@@ -1,0 +1,54 @@
+.hero {
+  position: relative;
+  min-height: min(calc(100svh - var(--header-height)), 940px);
+  /* The bottom padding keeps the words above the mountain peaks */
+  padding: clamp(40px, 6vw, 72px) var(--page-inline) max(316px, 28.6vw);
+  background: var(--sky);
+}
+
+.content {
+  position: relative; /* in front of the mountains */
+}
+
+.title {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2em 0.3em;
+  font-size: clamp(3.75rem, 12.2vw, 11rem);
+  line-height: 1;
+}
+/* See the h2 rule in global.css */
+.title span {
+  text-box: trim-both cap alphabetic;
+}
+
+.role {
+  max-width: 24em;
+  margin-top: clamp(28px, 3.4vw, 44px);
+  font-size: clamp(1.375rem, 2.3vw, 1.875rem);
+  font-weight: 700;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.school {
+  margin-top: 8px;
+  text-wrap: balance;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 26px;
+  margin-top: 24px;
+}
+
+@media (max-width: 820px) {
+  .hero {
+    min-height: 0;
+  }
+  .actions {
+    gap: 8px 18px;
+  }
+}

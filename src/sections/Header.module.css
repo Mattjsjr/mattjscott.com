@@ -1,0 +1,59 @@
+/* A strip of sky that stays at the top of the page */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2.6vw, 32px);
+  height: var(--header-height);
+  padding-inline: var(--page-inline);
+  background: var(--sky);
+}
+
+.name {
+  margin-right: auto;
+  font-family: var(--font-display);
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  gap: inherit;
+}
+.nav a {
+  padding-block: 10px;
+  font-weight: 700;
+  text-decoration: none;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 3px;
+}
+.nav a:hover {
+  text-decoration-line: underline;
+}
+
+@media (max-width: 720px) {
+  .header {
+    font-size: 1rem;
+  }
+  .name {
+    display: none; /* the hero says it, much bigger */
+  }
+  .nav {
+    margin-right: auto;
+  }
+}
+@media (max-width: 400px) {
+  .header {
+    gap: 11px;
+    padding-inline: 14px;
+    font-size: 0.9rem;
+  }
+}
+@media (max-width: 350px) {
+  .header {
+    gap: 8px;
+    padding-inline: 10px;
+    font-size: 0.8125rem;
+  }
+}

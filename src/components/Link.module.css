@@ -1,0 +1,24 @@
+.button {
+  display: inline-block;
+  padding: 11px 22px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+  text-decoration: none;
+}
+.button:hover {
+  background: var(--sun);
+  color: var(--ink);
+}
+
+.text {
+  padding-block: 10px;
+  font-weight: 700;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+  overflow-wrap: anywhere;
+}
+.text:hover {
+  text-decoration-thickness: 4px;
+}

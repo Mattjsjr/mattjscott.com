@@ -1,0 +1,8 @@
+.ground {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 28px var(--page-inline) 36px;
+  background: var(--soil);
+  color: #d5e8dc;
+}

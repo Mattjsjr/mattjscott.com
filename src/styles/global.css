@@ -1,0 +1,107 @@
+/* Resets and plain HTML elements. Anything with a class of its own belongs in
+   that component's .module.css file. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 40px);
+}
+
+body {
+  margin: 0;
+  background: var(--meadow);
+  color: var(--ink);
+  font: 500 1.125rem/1.6 var(--font-body);
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+a {
+  color: inherit;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 400; /* the font has one weight and it is already heavy */
+  text-wrap: balance;
+}
+h2 {
+  width: fit-content;
+  font-size: clamp(2rem, 4.2vw, 3.25rem);
+  line-height: 1.1;
+  /* Trims the empty space above capitals, so a figure standing on this box is
+     standing on the letters. Browsers without text-box ignore it. */
+  text-box: trim-both cap alphabetic;
+}
+h3 {
+  font-size: 1.375rem;
+  line-height: 1.25;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 30;
+  padding: 12px 20px;
+  background: var(--ink);
+  color: var(--paper);
+  transform: translateY(-110%);
+}
+.skip-link:focus {
+  transform: none;
+}
+
+/* Calm mode: nothing slides or glides */
+[data-calm='on'],
+[data-calm='on'] * {
+  scroll-behavior: auto !important;
+  transition-duration: 0s !important;
+}

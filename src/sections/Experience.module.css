@@ -1,0 +1,44 @@
+/* A hiking trail: a dashed path with a marker at every stop */
+.trail {
+  margin-top: 44px;
+}
+
+.stop {
+  position: relative;
+  padding: 0 0 44px 44px;
+}
+.stop:last-child {
+  padding-bottom: 0;
+}
+
+.stop::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--sun);
+}
+.stop:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 34px;
+  bottom: 6px;
+  left: 8px;
+  border-left: 4px dashed #6fae8d;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-top: 6px;
+  color: #c4e2cb;
+}
+
+.detail {
+  max-width: 34em;
+  margin-top: 10px;
+}

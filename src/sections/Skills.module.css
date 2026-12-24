@@ -1,0 +1,12 @@
+.list {
+  display: grid;
+  gap: 26px;
+  margin-top: 44px;
+}
+.list dt {
+  font: 400 1.375rem/1.25 var(--font-display);
+}
+.list dd {
+  margin-top: 4px;
+  color: #d9eeda;
+}

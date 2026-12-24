@@ -1,0 +1,23 @@
+/* The design decisions every component shares */
+:root {
+  /* Landscape, from the top of the mountain down */
+  --sky: #a6dcf4;
+  --meadow: #e6f5da;
+  --forest: #1d5b4c;
+  --night: #1b2145;
+  --soil: #11302f;
+
+  --ink: #1b2145;
+  --paper: #ffffff;
+  --sun: #ffd21f;
+  --leaf: #2b7a57;
+
+  --font-display: 'Dela Gothic', 'Arial Black', sans-serif;
+  --font-body: 'Zen Maru', 'Hiragino Maru Gothic ProN', system-ui, sans-serif;
+
+  --header-height: 60px;
+  --page-width: 1240px;
+  --gutter: clamp(20px, 6vw, 96px);
+  /* Side padding that lets backgrounds run full width while content stays centred */
+  --page-inline: max(var(--gutter), (100% - var(--page-width)) / 2);
+}

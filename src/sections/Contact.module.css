@@ -1,0 +1,22 @@
+.list {
+  display: grid;
+  gap: 10px;
+  margin-top: 36px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  align-items: baseline;
+}
+.row a {
+  justify-self: start;
+  padding-block: 0;
+}
+.row a:hover {
+  color: var(--sun);
+}
+
+.name {
+  color: #aeb9e4;
+}

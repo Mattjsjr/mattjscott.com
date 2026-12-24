@@ -1,0 +1,8 @@
+.about p {
+  max-width: 32em;
+  margin-top: 18px;
+  font-size: 1.1875rem;
+}
+.about h2 + p {
+  margin-top: 36px;
+}
