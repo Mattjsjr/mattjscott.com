@@ -53,7 +53,6 @@ export interface Photo {
 }
 
 export interface ContactDetails {
-  email: Copy;
   /** Put the PDF in public/ and write its path here, e.g. "/matt-scott-resume.pdf". */
   resume: Copy;
   linkedin: string;

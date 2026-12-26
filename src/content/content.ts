@@ -8,16 +8,13 @@
 import awConcreteArt from '@/assets/projects/aw-concrete.svg';
 import mlbPredictionsArt from '@/assets/projects/mlb-predictions.svg';
 import perfectTeamArt from '@/assets/projects/perfect-team.svg';
-import tradingBotArt from '@/assets/projects/trading-bot.svg';
-import { todo } from './copy';
 import type { ContactDetails, ExperienceEntry, Photo, Project, SkillGroup } from './types';
 
 export const contact: ContactDetails = {
-  email: todo('the email address you want employers to use'),
-  resume: todo('your résumé as a PDF'),
+  resume: '/Matt_Scott_Resume.pdf',
   linkedin: 'https://www.linkedin.com/in/mattjsjr',
   github: 'https://github.com/Mattjsjr',
-  formKey: todo('a free access key from web3forms.com, to turn this form on'),
+  formKey: '4926cff1-b100-4d9a-ad9d-e6d57d3151b3',
 };
 
 /** Order matters: reviewers open the first project most. */
@@ -35,12 +32,14 @@ export const projects: readonly Project[] = [
     },
     links: [{ label: 'Open the app', url: 'https://perfect-team-three.vercel.app/' }],
     story: {
-      problem: todo('what bugged you about existing draft tools'),
-      decisions: todo('one or two choices you made, and why'),
-      result: todo('how it turned out, with a number if you have one'),
+      problem: 'I wanted to win my fantasy football league, without paying for tools',
+      decisions:
+        'Python is my favorite for data crunching, so I used that as a backend. The frontend was built with Reach and TypeScript.',
+      result:
+        'My replacement-score projections were moderately accurate, being r = 0.53 across my top 150 offensive players.',
     },
   },
-  {
+  /*   {
     id: 'trading-bot',
     size: 'normal',
     title: 'The Trading Bot',
@@ -53,7 +52,7 @@ export const projects: readonly Project[] = [
       decisions: todo('the strategy, and why you chose C++'),
       result: todo('what works today and what you learned'),
     },
-  },
+  }, */
   {
     id: 'mlb-predictions',
     size: 'normal',
@@ -71,9 +70,9 @@ export const projects: readonly Project[] = [
       },
     ],
     story: {
-      problem: todo('the question you set out to answer'),
-      decisions: todo('the data and model you picked, and why'),
-      result: todo('how close the predictions were'),
+      problem: "I wanted to see for myself which stats predicted a team's success the most.",
+      decisions: 'I used linear regression and scraped 30 years of baseball data.',
+      result: 'The model gets an R2 score of 80%.',
     },
   },
   {
@@ -89,36 +88,34 @@ export const projects: readonly Project[] = [
     },
     links: [{ label: 'Visit the site', url: 'https://awconcreteut.netlify.app/' }],
     story: {
-      problem: todo('what the business needed'),
-      decisions: todo('one or two choices you made, and why'),
-      result: todo('what happened after launch'),
+      problem: 'Their legacy site was outdated and expensive',
+      decisions:
+        'The tools I used revlolved around what worked best with Netlify so their site could be hosted for free.',
+      result: 'They were able to save $40/month and move away from shopify.',
     },
-  },
-  {
-    id: 'tic-tac-toe',
-    size: 'small',
-    title: 'Tic Tac Toe',
-    summary: 'The classic game, playable in the browser.',
-    tech: ['JavaScript', 'HTML', 'CSS'],
-    links: [
-      { label: 'Play it', url: 'https://mattjsjr.github.io/TicTacToe/' },
-      { label: 'See the code', url: 'https://github.com/Mattjsjr/TicTacToe' },
-    ],
   },
 ];
 
 /** Newest first. */
 export const experience: readonly ExperienceEntry[] = [
   {
-    title: todo('your current job title'),
-    place: todo('company'),
-    dates: todo('start date to present'),
-    detail: todo('one thing you built or improved there, with a number if you can'),
+    title: 'Technical Support Engineer (Corporate)',
+    place: 'Canopy',
+    dates: 'April 2026 - Current',
+    detail:
+      'Assigned specifically to handle cases for our corporate and enterprise customers. I diagnose bugs with QA and engineering by tracing application errors and API request/response payloads in Datadog and Sentry.',
+  },
+  {
+    title: 'Customer Support Tier 1',
+    place: 'Canopy',
+    dates: 'July 2025 - April 2026',
+    detail:
+      'Closed 3,000 support chats and made several contributions to internal troubleshooting documenatation.',
   },
   {
     title: "Bachelor's degree, Software Engineering",
     place: 'UVU',
-    dates: todo('graduation year'),
+    dates: '2022 - 2025',
   },
 ];
 

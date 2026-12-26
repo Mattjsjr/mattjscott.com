@@ -9,7 +9,7 @@ import { ContactForm } from '@/features/contact-form/ContactForm';
 import styles from './Contact.module.css';
 
 export function Contact() {
-  const { email, resume, linkedin, github, formKey } = contact;
+  const { resume, linkedin, github, formKey } = contact;
 
   return (
     <section className={styles.section} id="contact">
@@ -19,7 +19,6 @@ export function Contact() {
         <div>
           <SectionHeading>Contact me</SectionHeading>
           <ul className={styles.list}>
-            <ContactRow name="Email" value={email} href={`mailto:${email}`} />
             <ContactRow name="Résumé" value={resume} linkLabel="Open the PDF" />
             <ContactRow name="LinkedIn" value={linkedin} linkLabel="mattjsjr" />
             <ContactRow name="GitHub" value={github} linkLabel="Mattjsjr" />
