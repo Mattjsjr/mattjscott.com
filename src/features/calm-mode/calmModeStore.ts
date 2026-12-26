@@ -63,7 +63,12 @@ export function createCalmModeStore(
   };
 }
 
+// While the toggle is marked "coming soon", saved choices are ignored: a visitor
+// who made one earlier would have no way to change it. Pass
+// `() => window.localStorage` again when the toggle comes back.
+const noStorage = { getItem: () => null, setItem: () => {} };
+
 export const calmModeStore = createCalmModeStore(
-  () => window.localStorage,
+  () => noStorage,
   window.matchMedia('(prefers-reduced-motion: reduce)'),
 );

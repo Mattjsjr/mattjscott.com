@@ -1,3 +1,8 @@
+.closed {
+  position: relative;
+  cursor: not-allowed;
+}
+
 .toggle {
   display: flex;
   align-items: center;
@@ -8,6 +13,47 @@
   background: none;
   font-weight: 700;
   white-space: nowrap;
+}
+.toggle:disabled {
+  color: inherit;
+  pointer-events: none; /* so the cursor comes from .closed */
+}
+.toggle:disabled .track {
+  opacity: 0.55;
+}
+
+/* Hangs over the header's bottom edge. It stays inside the 40px that
+   scroll-padding-top leaves clear, so it never covers a section heading. */
+.sign {
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 50%;
+  padding: 3px 9px;
+  border: 2px solid var(--ink);
+  border-radius: 5px;
+  background: var(--sun);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none; /* whatever scrolls under it stays clickable */
+  transform: translateX(-50%) rotate(-3deg);
+}
+/* The two strings it hangs from */
+.sign::before,
+.sign::after {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  width: 2px;
+  height: 12px;
+  background: var(--ink);
+}
+.sign::before {
+  left: 14px;
+}
+.sign::after {
+  right: 14px;
 }
 
 .track {
@@ -40,6 +86,12 @@
 @media (max-width: 720px) {
   .extra {
     display: none;
+  }
+  /* Lined up with the switch's right end, so it stays on narrow screens */
+  .sign {
+    right: 0;
+    left: auto;
+    transform: rotate(-3deg);
   }
 }
 @media (max-width: 400px) {
