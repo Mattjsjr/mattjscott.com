@@ -17,13 +17,14 @@ describe('App', () => {
     }
   });
 
-  it('turns calm mode on and tells the stylesheet', async () => {
+  it('keeps calm mode closed behind a "coming soon" sign', async () => {
     render(<App />);
     const toggle = screen.getByRole('button', { name: 'Calm mode' });
-    expect(toggle).toHaveAttribute('aria-pressed', 'false');
+    expect(toggle).toBeDisabled();
+    expect(toggle).toHaveAccessibleDescription('Coming soon');
     await userEvent.click(toggle);
-    expect(toggle).toHaveAttribute('aria-pressed', 'true');
-    expect(document.documentElement.dataset.calm).toBe('on');
+    expect(toggle).toHaveAttribute('aria-pressed', 'false');
+    expect(document.documentElement.dataset.calm).toBe('off');
   });
 
   it('scrolls to the section in the address on first load', () => {

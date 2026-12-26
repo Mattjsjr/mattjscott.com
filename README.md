@@ -48,7 +48,7 @@ Messages go through [Web3Forms](https://web3forms.com), because Firebase's free 
 
 ## Decisions
 
-- **Calm mode is a small store outside React.** Components read it with `useSyncExternalStore`, and code that isn't React can read the same store.
+- **Calm mode is a small store outside React.** Components read it with `useSyncExternalStore`, and code that isn't React can read the same store. The switch is marked "coming soon" for now, so the site follows the visitor's "reduce motion" setting.
 - **CSS Modules and custom properties.** Class names can't clash, and shared colors live in `tokens.css`.
 - **Built-in elements first.** Expanding sections use `<details>`, so keyboard and screen reader support comes with them.
 
